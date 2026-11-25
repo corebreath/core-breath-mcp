@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.teosharmony.www/core-breath-network",
+  "title": "Core Breath Network",
+  "description": "Breathwork, herbs, parasite protocols, wellness stacks, and the world shamanic library for AI.",
+  "version": "1.0.0",
+  "remotes": [
+    { "type": "streamable-http", "url": "https://www.teosharmony.com/mcp" }
+  ]
+}

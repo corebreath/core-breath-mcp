@@ -1,0 +1,66 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/main/schema/server-card.json",
+  "serverInfo": {
+    "name": "harmony-holistics",
+    "title": "Harmony Holistics — Holistic Health & Herbal Apothecary",
+    "version": "1.1.0",
+    "description": "An educational holistic-wellness platform offering 15 multilingual self-discovery assessments (all free), a 144-record herbal apothecary (45 offered for sale), 21 cited researchers, and 1:1 facilitator-led consultations from Tumbaco, Quito, Ecuador.",
+    "vendor": {
+      "name": "Harmony Holistics",
+      "url": "https://www.teosharmony.com"
+    },
+    "contact": {
+      "email": "support@teosharmony.com",
+      "whatsapp": "+593981327839"
+    }
+  },
+  "transport": {
+    "type": "http",
+    "endpoint": "https://www.teosharmony.com/mcp",
+    "documentation": "https://www.teosharmony.com/openapi.json",
+    "authentication": {
+      "type": "bearer",
+      "scheme": "Bearer",
+      "format": "JWT",
+      "tokenEndpoint": "https://www.teosharmony.com/api/auth/login",
+      "refreshEndpoint": "https://www.teosharmony.com/api/auth/refresh"
+    }
+  },
+  "capabilities": {
+    "tools": { "listChanged": false, "supported": true },
+    "resources": { "subscribe": false, "listChanged": false, "supported": true },
+    "prompts": { "supported": false },
+    "logging": { "supported": false }
+  },
+  "tools": [
+    { "name": "list_assessments", "description": "List the platform's holistic-health self-assessments (all free, no account required).", "endpoint": "GET /api/pricing/assessments" },
+    { "name": "search_herbs", "description": "Search the 144-record apothecary by name, action, or wellness goal, with traditional uses, dosages, and contraindications.", "endpoint": "GET /api/herbs" },
+    { "name": "list_researchers", "description": "Browse the 21 cited researchers and their contributions to the methodology.", "endpoint": "GET /api/researchers" },
+    { "name": "list_blog_posts", "description": "Educational blog posts on parasite cleansing, polyvagal theory, attachment, and traditional Ecuadorian herbalism.", "endpoint": "GET /api/blog" },
+    { "name": "list_wellness_stacks", "description": "9 condition-specific wellness stacks pairing herbal blends with lifestyle recommendations.", "endpoint": "GET /api/wellness-stacks" },
+    { "name": "list_books", "description": "Digital guides and books available for instant download.", "endpoint": "GET /api/books" },
+    { "name": "list_parasites", "description": "24-organism parasite encyclopedia with symptoms, life cycle, and herbal alternatives.", "endpoint": "GET /api/encyclopedia/parasites" },
+    { "name": "health_check", "description": "Lightweight platform liveness probe.", "endpoint": "GET /api/health" }
+  ],
+  "resources": [
+    { "uri": "https://www.teosharmony.com/llms.txt", "name": "llms.txt", "mimeType": "text/plain", "description": "Site overview formatted for LLM ingestion." },
+    { "uri": "https://www.teosharmony.com/openapi.json", "name": "OpenAPI 3.0 Specification", "mimeType": "application/json", "description": "Machine-readable OpenAPI spec for the HTTP API." },
+    { "uri": "https://www.teosharmony.com/sitemap.xml", "name": "Sitemap", "mimeType": "application/xml", "description": "Full site sitemap." }
+  ],
+  "discovery": {
+    "apiCatalog": "https://www.teosharmony.com/.well-known/api-catalog",
+    "agentSkillsIndex": "https://www.teosharmony.com/.well-known/agent-skills/index.json",
+    "agentSkill": "https://www.teosharmony.com/.well-known/agent-skills/harmony-holistics/SKILL.md",
+    "openApi": "https://www.teosharmony.com/openapi.json",
+    "llmsTxt": "https://www.teosharmony.com/llms.txt"
+  },
+  "rateLimit": {
+    "anonymous": "60 requests/minute",
+    "authenticated": "240 requests/minute",
+    "policy": "https://www.teosharmony.com/llms.txt"
+  },
+  "license": {
+    "name": "All rights reserved — educational content fair-use OK with attribution",
+    "url": "https://www.teosharmony.com/about"
+  }
+}
