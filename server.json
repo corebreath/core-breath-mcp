@@ -3,7 +3,15 @@
   "name": "com.teosharmony.www/core-breath-network",
   "title": "Core Breath Network",
   "description": "Breathwork, herbs, parasite protocols, wellness stacks, and the world shamanic library for AI.",
-  "version": "1.0.0",
+  "version": "1.0.1",
+  "icons": [
+    { "src": "https://www.teosharmony.com/logo.png", "mimeType": "image/png", "sizes": ["512x512"] }
+  ],
+  "repository": {
+    "url": "https://github.com/corebreath/core-breath-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://www.teosharmony.com",
   "remotes": [
     { "type": "streamable-http", "url": "https://www.teosharmony.com/mcp" }
   ]
